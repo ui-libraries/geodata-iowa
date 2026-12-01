@@ -26,6 +26,58 @@ export interface ThemeLockupTextStyle {
 
 export type ThemeColorScheme = 'light' | 'dark';
 
+export const THEME_ACCENT_SHADES = [
+  '50',
+  '100',
+  '200',
+  '300',
+  '400',
+  '500',
+  '600',
+  '700',
+  '800',
+  '900',
+  '950',
+] as const;
+export type ThemeAccentShade = (typeof THEME_ACCENT_SHADES)[number];
+
+/** Tailwind's stock blue ramp: the accent when a theme sets no palette. */
+export const DEFAULT_ACCENT_PALETTE: Record<ThemeAccentShade, string> = {
+  '50': '#EFF6FF',
+  '100': '#DBEAFE',
+  '200': '#BFDBFE',
+  '300': '#93C5FD',
+  '400': '#60A5FA',
+  '500': '#3B82F6',
+  '600': '#2563EB',
+  '700': '#1D4ED8',
+  '800': '#1E40AF',
+  '900': '#1E3A8A',
+  '950': '#172554',
+};
+
+export const DEFAULT_MAP_COLORS: Required<ThemeMapColors> = {
+  hex_ramp: [
+    '#DBEAFE',
+    '#BFDBFE',
+    '#93C5FD',
+    '#7AB3FD',
+    '#60A5FA',
+    '#3B82F6',
+    '#2563EB',
+    '#1D4ED8',
+    '#1E40AF',
+    '#003C5B',
+  ],
+  footprint: '#2563EB',
+  selection: '#2563EB',
+  highlight: '#F59E0B',
+  hover: '#3B82F6',
+  pin: '#6366F1',
+  pin_text: '#FFFFFF',
+  pin_highlight: '#B45309',
+};
+
 export type ThemeFooterIcon =
   | 'building'
   | 'map'
@@ -177,7 +229,27 @@ export interface BasemapConfig {
   logo?: { src: string; href: string; alt: LocalizedText };
 }
 
+/** Map overlay colors. Every field falls back to the shipped blue defaults. */
+export interface ThemeMapColors {
+  /** Ten colors from low to high density for H3 hexes and the legend. */
+  hex_ramp?: string[];
+  /** Outline/fill for record footprints and geometry layers. */
+  footprint?: string;
+  /** Drawn bounding-box selection outline. */
+  selection?: string;
+  /** Hovered/selected result footprint on search maps. */
+  highlight?: string;
+  /** Hovered hex outline. */
+  hover?: string;
+  /** Numbered result pins. */
+  pin?: string;
+  pin_text?: string;
+  /** Highlighted (hovered/selected) result pin. */
+  pin_highlight?: string;
+}
+
 export interface ThemeMapConfig {
+  colors?: ThemeMapColors;
   basemaps?: BasemapConfig[];
   default_basemap?: string;
   fallback_basemap?: string;
@@ -256,7 +328,21 @@ export interface ThemeConfig {
   branding?: {
     /** `dark` inverts the shared Tailwind palette and uses dark map/viewer chrome. */
     color_scheme?: ThemeColorScheme;
+    /**
+     * Replaces Tailwind's `blue` ramp, which shared components use as the
+     * interactive accent (links, chips, toggles, primary utility buttons,
+     * focus rings, charts). Keys are Tailwind shades (50 … 950). Values are
+     * used as-is in both color schemes, so supply a ramp tuned for the theme.
+     */
+    accent_palette?: Partial<Record<ThemeAccentShade, string>>;
     colors?: {
+      /** Text on solid accent backgrounds (bg-blue-500 … 800). Default white. */
+      on_accent?: string;
+      /** Year/resource-class badges on result cards. */
+      badge_background?: string;
+      badge_text?: string;
+      /** Local resource-class fallback icons. */
+      resource_icon?: string;
       primary?: string;
       /** Text/icon color on `primary` backgrounds (buttons, search submit). */
       on_primary?: string;
@@ -1059,6 +1145,27 @@ export function applyThemeToDom(themeId: ThemeId): void {
     '--hero-bg-image',
     heroBackgroundImage ? `url("${heroBackgroundImage}")` : 'none'
   );
+  const mapColors = { ...DEFAULT_MAP_COLORS, ...(theme.map?.colors || {}) };
+  setCssVariable(
+    '--color-on-accent',
+    normalizeCssValue(theme.branding?.colors?.on_accent, '#FFFFFF')
+  );
+  setCssVariable(
+    '--color-badge-bg',
+    normalizeCssValue(theme.branding?.colors?.badge_background, '#003C5B')
+  );
+  setCssVariable(
+    '--color-badge-text',
+    normalizeCssValue(theme.branding?.colors?.badge_text, '#FFFFFF')
+  );
+  setCssVariable(
+    '--color-resource-icon',
+    normalizeCssValue(theme.branding?.colors?.resource_icon, '#003C5B')
+  );
+  setCssVariable('--map-pin-bg', mapColors.pin);
+  setCssVariable('--map-pin-text', mapColors.pin_text);
+  setCssVariable('--map-pin-highlight', mapColors.pin_highlight);
+  syncAccentPalette(theme);
   syncThemeHeadLinks(theme);
   syncThemeStylesheets(theme.branding?.assets?.font_stylesheets);
 }
@@ -1085,4 +1192,40 @@ export function subscribeToThemeChanges(callback: () => void): () => void {
 
 export function getActiveThemeConfig(): ThemeConfig {
   return getThemeConfig(getActiveThemeId());
+}
+
+/** Map overlay colors for the active theme, filled in with shipped defaults. */
+export function getActiveMapColors(): Required<ThemeMapColors> {
+  const colors = getActiveThemeConfig().map?.colors || {};
+  const ramp =
+    Array.isArray(colors.hex_ramp) && colors.hex_ramp.length === 10
+      ? colors.hex_ramp
+      : DEFAULT_MAP_COLORS.hex_ramp;
+  return { ...DEFAULT_MAP_COLORS, ...colors, hex_ramp: ramp };
+}
+
+/** One shade of the active theme's interactive accent (Tailwind blue by default). */
+export function getActiveAccentColor(shade: ThemeAccentShade): string {
+  return (
+    getActiveThemeConfig().branding?.accent_palette?.[shade] ||
+    DEFAULT_ACCENT_PALETTE[shade]
+  );
+}
+
+function syncAccentPalette(theme: ThemeConfig): void {
+  const root = document.documentElement;
+  const palette = theme.branding?.accent_palette;
+  THEME_ACCENT_SHADES.forEach((shade) => {
+    const value = palette?.[shade];
+    const channels = value ? hexToRgbChannels(value, '#000000') : undefined;
+    for (const name of [`--tw-blue-${shade}`, `--tw-blue-${shade}-solid`]) {
+      if (channels) root.style.setProperty(name, channels);
+      else root.style.removeProperty(name);
+    }
+  });
+  if (palette && Object.keys(palette).length > 0) {
+    root.dataset.accent = 'custom';
+  } else {
+    delete root.dataset.accent;
+  }
 }

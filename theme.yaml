@@ -68,9 +68,28 @@ branding:
   # light text, dark basemaps and dark OGM Viewer chrome, with Iowa gold
   # (#FFCD00) for actions, links and focus.
   color_scheme: dark
+  # Iowa gold replaces the shared blue accent (links, filter chips, view
+  # toggles, Apply/Search-here buttons, charts). Tuned for dark surfaces:
+  # low shades are dark gold tints, mid/high shades are readable gold.
+  accent_palette:
+    '50': '#2A2205'
+    '100': '#3A2F06'
+    '200': '#5C4A0A'
+    '300': '#806708'
+    '400': '#FFDB4D'
+    '500': '#FFD21F'
+    '600': '#FFCD00'
+    '700': '#E6B800'
+    '800': '#CCA300'
+    '900': '#B38F00'
+    '950': '#997A00'
   colors:
     primary: '#FFCD00'
     on_primary: '#000000'
+    on_accent: '#000000'
+    badge_background: '#000000'
+    badge_text: '#FFCD00'
+    resource_icon: '#FFCD00'
     active: '#FFCD00'
     surface: '#1A1A1A'
     surface_alt: '#262626'
@@ -345,6 +364,27 @@ footer:
 # Discovery maps default to OpenFreeMap Dark to match the dark color scheme
 # (GeoBlacklight swaps its viewers to dark basemaps the same way).
 map:
+  # Gold overlays on the dark basemap; Iowa orange marks the hovered or
+  # selected result.
+  colors:
+    hex_ramp:
+      - '#3D3200'
+      - '#574700'
+      - '#705C00'
+      - '#8A7000'
+      - '#A38500'
+      - '#BD9A00'
+      - '#D6AE00'
+      - '#FFCD00'
+      - '#FFDB4D'
+      - '#FFE999'
+    footprint: '#FFCD00'
+    selection: '#FFCD00'
+    highlight: '#FF8200'
+    hover: '#FFFFFF'
+    pin: '#FFCD00'
+    pin_text: '#000000'
+    pin_highlight: '#FF8200'
   default_basemap: openFreeMapDark
   fallback_basemap: openFreeMapDark
   viewer_light_style: https://tiles.openfreemap.org/styles/liberty

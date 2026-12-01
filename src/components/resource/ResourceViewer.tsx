@@ -87,8 +87,24 @@ function OgmPreview({ data }: { data: ViewerDocument }) {
     };
   }, [data]);
 
+  // Theme map colors for the viewer's drawn data (OGM Viewer's documented
+  // --ogm-* properties). Only set when the theme configures them.
+  const mapColors = theme.map?.colors;
+  const viewerStyle: Record<string, string> = {};
+  if (mapColors?.footprint) {
+    viewerStyle['--ogm-data-color'] = mapColors.footprint;
+    viewerStyle['--ogm-stroke-color'] = mapColors.footprint;
+  }
+  if (mapColors?.hover) viewerStyle['--ogm-highlight-color'] = mapColors.hover;
+  if (mapColors?.pin_highlight)
+    viewerStyle['--ogm-selected-color'] = mapColors.pin_highlight;
+  if (mapColors?.pin) viewerStyle['--ogm-marker-color'] = mapColors.pin;
+
   return (
-    <div className="relative">
+    // `isolate` gives the viewer its own stacking context so its internal
+    // z-indexed chrome (menubar, popovers) cannot paint over the sticky
+    // site header while scrolling.
+    <div className="relative isolate z-0">
       {status !== 'ready' && (
         <p role={status === 'error' ? 'alert' : 'status'}>
           {t(
@@ -99,6 +115,7 @@ function OgmPreview({ data }: { data: ViewerDocument }) {
       {createElement('ogm-viewer', {
         ref,
         class: 'viewer block h-[600px] w-full',
+        style: viewerStyle,
         theme: theme.branding?.color_scheme === 'dark' ? 'dark' : 'light',
         'light-basemap': theme.map?.viewer_light_style || OPEN_FREE_MAP_LIGHT,
         'dark-basemap': theme.map?.viewer_dark_style || OPEN_FREE_MAP_DARK,

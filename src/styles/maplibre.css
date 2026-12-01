@@ -57,13 +57,13 @@
   border: 2px solid white;
   width: 28px;
   height: 28px;
-  background: #6366f1;
-  color: white;
+  background: var(--map-pin-bg, #6366f1);
+  color: var(--map-pin-text, white);
   font-weight: 600;
   cursor: pointer;
 }
 .discovery-map .discovery-numbered-pin[data-highlighted='true'] {
-  background: #b45309;
+  background: var(--map-pin-highlight, #b45309);
   z-index: 10;
 }
 .discovery-map button:focus-visible,

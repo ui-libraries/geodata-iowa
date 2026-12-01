@@ -1,19 +1,11 @@
-// Legend component visualizes the color scale used for resource density (blue ramp, BTAA dark blue = high)
-const HEX_RAMP_COLORS = [
-  '#DBEAFE',
-  '#BFDBFE',
-  '#93C5FD',
-  '#7AB3FD',
-  '#60A5FA',
-  '#3B82F6',
-  '#2563EB',
-  '#1D4ED8',
-  '#1E40AF',
-  '#003C5B',
-];
+// Legend component visualizes the color scale used for resource density
+// (theme `map.colors.hex_ramp`; defaults to the blue ramp, BTAA dark blue = high).
+import { getActiveMapColors } from '../../config/institution';
+
 const HEX_RAMP_THRESHOLDS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
 
 function getColor(intensity: number): string {
+  const HEX_RAMP_COLORS = getActiveMapColors().hex_ramp;
   for (let i = 0; i < HEX_RAMP_THRESHOLDS.length; i++) {
     if (intensity <= HEX_RAMP_THRESHOLDS[i]) return HEX_RAMP_COLORS[i];
   }

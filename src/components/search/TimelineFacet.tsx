@@ -8,6 +8,7 @@ import {
   ReferenceArea,
   XAxis,
 } from 'recharts';
+import { getActiveAccentColor } from '../../config/institution';
 
 /** When there are more than this many years, show decade buckets so bars stay visible. */
 const BUCKET_THRESHOLD = 50;
@@ -398,12 +399,12 @@ export function TimelineFacet({
                   key={point.xKey}
                   fill={
                     isPointSelected(point)
-                      ? '#1d4ed8'
+                      ? getActiveAccentColor('700')
                       : hoveredKey === point.xKey
-                        ? '#2563eb'
+                        ? getActiveAccentColor('600')
                         : selectedRange
-                          ? '#93c5fd'
-                          : '#3b82f6'
+                          ? getActiveAccentColor('300')
+                          : getActiveAccentColor('500')
                   }
                 />
               ))}
@@ -413,7 +414,7 @@ export function TimelineFacet({
                 x1={refAreaX1}
                 x2={refAreaX2}
                 stroke="none"
-                fill="#3b82f6"
+                fill={getActiveAccentColor('500')}
                 fillOpacity={0.14}
               />
             )}
@@ -422,7 +423,7 @@ export function TimelineFacet({
                 x1={state.refAreaLeft}
                 x2={state.refAreaRight}
                 stroke="none"
-                fill="#3b82f6"
+                fill={getActiveAccentColor('500')}
                 fillOpacity={0.28}
               />
             )}

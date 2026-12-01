@@ -20,6 +20,7 @@ import {
 import { MapLibreMap } from '../map/MapLibreMap';
 import { useMap } from '../../context/MapLibreContext';
 import { GeometryLayer } from '../map/GeometryLayer';
+import { getActiveMapColors } from '../../config/institution';
 import { useI18n } from '../../hooks/useI18n';
 import { useMap as useHoveredMap } from '../../context/MapContext';
 interface MapResultViewProps {
@@ -243,7 +244,7 @@ function ResultsContents({
       <GeometryLayer
         id="result-highlight"
         data={data}
-        color="#f59e0b"
+        color={getActiveMapColors().highlight}
         opacity={0.25}
         width={3}
       />
@@ -252,7 +253,7 @@ function ResultsContents({
           <GeometryLayer
             id="result-extent"
             data={boundsPolygon(extent)}
-            color="#f59e0b"
+            color={getActiveMapColors().highlight}
             opacity={0}
             dashed
           />

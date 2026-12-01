@@ -2,11 +2,12 @@ import { useEffect, useMemo } from 'react';
 import type { GeoJSONSource } from 'maplibre-gl';
 import { useMap } from '../../context/MapLibreContext';
 import { geometryData } from '../../utils/mapGeometry';
+import { getActiveMapColors } from '../../config/institution';
 
 export function GeometryLayer({
   id,
   data,
-  color = '#2563eb',
+  color = getActiveMapColors().footprint,
   opacity = 0.15,
   width = 2,
   dashed = false,

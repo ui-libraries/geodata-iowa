@@ -372,6 +372,38 @@ textarea {
 }
 
 /* ------------------------------------------------------------------------
+   Custom accent (branding.accent_palette). Shared components use Tailwind
+   blue as the interactive accent; the palette replaces it through CSS
+   variables. Solid accent surfaces take branding.colors.on_accent for text,
+   so light accents (e.g. gold) can carry dark text.
+   ------------------------------------------------------------------------ */
+:root[data-accent='custom']
+  :is(
+    .bg-blue-500,
+    .bg-blue-600,
+    .bg-blue-700,
+    .bg-blue-800,
+    .hover\:bg-blue-600:hover,
+    .hover\:bg-blue-700:hover,
+    .hover\:bg-blue-800:hover
+  ) {
+  color: var(--color-on-accent);
+}
+:root[data-accent='custom'] .disabled\:bg-blue-300:disabled {
+  color: var(--color-on-accent);
+}
+
+/* Result-card badges and local resource-class icons follow theme roles
+   (branding.colors.badge_background / badge_text / resource_icon). */
+:root .theme-badge {
+  background-color: var(--color-badge-bg, #003c5b);
+  color: var(--color-badge-text, #ffffff);
+}
+:root .resource-class-icon g[fill] {
+  fill: var(--color-resource-icon, #003c5b);
+}
+
+/* ------------------------------------------------------------------------
    Dark color scheme (branding.color_scheme: dark).
    Tailwind palette inversion lives in tailwind.config.js; these rules cover
    the pieces that are not palette-driven.

@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import { MapLibreMap } from '../map/MapLibreMap';
 import { useMap } from '../../context/MapLibreContext';
 import { GeometryLayer } from '../map/GeometryLayer';
+import { getActiveMapColors } from '../../config/institution';
 import { MapUpdaterHex, type HexStats } from '../map/MapUpdaterHex';
 import { HexLayerToggleControl } from '../map/HexLayerToggleControl';
 import { MapGeosearchControl } from '../map/MapGeosearchControl';
@@ -142,7 +143,7 @@ function FilterContents() {
       <GeometryLayer
         id="hovered-record"
         data={hoveredGeometry}
-        color="#f59e0b"
+        color={getActiveMapColors().highlight}
       />
       {showSearch && (
         <button

@@ -2,24 +2,15 @@ import { cellToBoundary, isValidCell } from 'h3-js';
 import { normalizeBboxSearchEnvelope } from './bbox';
 import { zoomToResolution } from './h3Resolution';
 import type { MapBounds } from './mapGeometry';
+import { getActiveMapColors } from '../config/institution';
 
 export const mapZoomToResolution = (zoom: number) => zoomToResolution(zoom + 1);
-const COLORS = [
-  '#DBEAFE',
-  '#BFDBFE',
-  '#93C5FD',
-  '#7AB3FD',
-  '#60A5FA',
-  '#3B82F6',
-  '#2563EB',
-  '#1D4ED8',
-  '#1E40AF',
-  '#003C5B',
-];
 /** Unwrap each ring locally so cells at the dateline never stretch across the world. */
 export function hexGeoJSON(
   hexes: Array<{ h3: string; count: number }>
 ): GeoJSON.FeatureCollection {
+  // Density ramp from theme `map.colors.hex_ramp` (defaults to the blue ramp).
+  const COLORS = getActiveMapColors().hex_ramp;
   const valid = hexes.filter(
     (h) => isValidCell(h.h3) && Number.isFinite(h.count) && h.count >= 0
   );

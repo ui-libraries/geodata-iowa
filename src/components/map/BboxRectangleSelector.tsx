@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import type { GeoJSONSource } from 'maplibre-gl';
 import { useMap } from '../../context/MapLibreContext';
+import { getActiveMapColors } from '../../config/institution';
 import {
   boundsPolygon,
   writeSearchBounds,
@@ -53,7 +54,10 @@ export function BboxRectangleSelector() {
           id,
           type: 'line',
           source: id,
-          paint: { 'line-color': '#2563eb', 'line-width': 2 },
+          paint: {
+            'line-color': getActiveMapColors().selection,
+            'line-width': 2,
+          },
         });
       }
     };

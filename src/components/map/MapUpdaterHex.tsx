@@ -6,6 +6,7 @@ import {
 } from 'maplibre-gl';
 import { cellArea, UNITS } from 'h3-js';
 import { useMap } from '../../context/MapLibreContext';
+import { getActiveMapColors } from '../../config/institution';
 import { useMapH3 } from '../../hooks/useMapH3';
 import {
   hexGeoJSON,
@@ -137,7 +138,7 @@ export function MapUpdaterHex({
             'line-color': [
               'case',
               ['boolean', ['feature-state', 'hover'], false],
-              '#3b82f6',
+              getActiveMapColors().hover,
               'white',
             ],
             'line-width': [

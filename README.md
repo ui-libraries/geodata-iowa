@@ -126,6 +126,41 @@ openFreeMapDark`, and dark `branding.colors` roles.
 on `primary` backgrounds such as the search submit button and primary calls to
 action. Iowa uses a gold `primary` with black `on_primary`.
 
+### Accent, badge and map colors
+
+Shared components use Tailwind `blue` as the interactive accent: links, filter
+chips, view toggles, Apply and Search-here buttons, pagination, focus rings and
+the year histogram. A theme can replace that ramp without touching components:
+
+```yaml
+branding:
+  accent_palette: # Tailwind shades 50 … 950; used as-is in both schemes
+    '50': '#2A2205'
+    '600': '#FFCD00'
+    # …
+  colors:
+    on_accent: '#000000' # text on solid accent buttons (default white)
+    badge_background: '#000000' # year · resource-class badges on result cards
+    badge_text: '#FFCD00'
+    resource_icon: '#FFCD00' # local resource-class fallback icons
+map:
+  colors:
+    hex_ramp: ['#3D3200', …, '#FFE999'] # exactly 10, low → high density
+    footprint: '#FFCD00' # record geometry, also passed to OGM Viewer
+    selection: '#FFCD00' # drawn bounding box
+    highlight: '#FF8200' # hovered/selected result footprint
+    hover: '#FFFFFF' # hovered hex outline
+    pin: '#FFCD00' # numbered result pins
+    pin_text: '#000000'
+    pin_highlight: '#FF8200'
+```
+
+Every field is optional and falls back to the shipped blue values, so existing
+themes look the same. Supply all eleven accent shades so hover and tint states
+stay consistent. Two things these settings can't change: list-view thumbnails
+that the API renders as images, and OGM Viewer's own tab and button chrome,
+which lives inside its shadow DOM.
+
 ### Institutional footer
 
 `footer.style: institutional` renders a university-library footer: wordmark,
