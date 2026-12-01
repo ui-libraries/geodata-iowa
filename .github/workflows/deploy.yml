@@ -20,8 +20,8 @@ jobs:
       group: pages
       cancel-in-progress: true
     env:
-      OGM_THEME: opengeometadata
-      VITE_BASE_URL: /ogm-discovery/
+      OGM_THEME: uiowa
+      VITE_BASE_URL: /geodata-iowa/
       VITE_API_PUBLIC_KEY: 225b47b4-b640-48ff-bf82-28d37d5131fa
     steps:
       - name: Checkout
