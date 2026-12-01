@@ -396,7 +396,7 @@ export function NoResultsSearchHelp({
           </div>
           <Link
             to={advancedSearchHref}
-            className="inline-flex items-center justify-center self-start rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand/90 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+            className="inline-flex items-center justify-center self-start rounded-md bg-brand px-4 py-2 text-sm font-medium text-on-brand hover:bg-brand/90 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
           >
             {t('common.advancedSearch')}
           </Link>

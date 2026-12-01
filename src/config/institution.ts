@@ -24,8 +24,51 @@ export interface ThemeLockupTextStyle {
   letter_spacing?: string;
 }
 
+export type ThemeColorScheme = 'light' | 'dark';
+
+export type ThemeFooterIcon =
+  | 'building'
+  | 'map'
+  | 'map-pin'
+  | 'phone'
+  | 'mail'
+  | 'users'
+  | 'smile'
+  | 'gift'
+  | 'clock'
+  | 'help'
+  | 'accessibility'
+  | 'link';
+
+export interface ThemeFooterContactItem {
+  icon?: ThemeFooterIcon;
+  label: LocalizedText;
+  href?: string;
+  external?: boolean;
+}
+
+export type ThemeFooterSocialNetwork =
+  | 'instagram'
+  | 'facebook'
+  | 'x'
+  | 'tumblr'
+  | 'youtube'
+  | 'pinterest'
+  | 'flickr'
+  | 'rss'
+  | 'blog'
+  | 'link';
+
+export interface ThemeFooterSocialLink {
+  network: ThemeFooterSocialNetwork;
+  href: string;
+  /** Accessible name, e.g. "UI Libraries on Instagram". */
+  label: LocalizedText;
+}
+
 export interface ThemeFooterGroup {
-  title: LocalizedText;
+  /** Optional for the institutional footer, where groups can be plain link lists. */
+  title?: LocalizedText;
   links: ThemeLink[];
 }
 
@@ -211,8 +254,12 @@ export interface ThemeConfig {
     hero_description?: LocalizedText;
   };
   branding?: {
+    /** `dark` inverts the shared Tailwind palette and uses dark map/viewer chrome. */
+    color_scheme?: ThemeColorScheme;
     colors?: {
       primary?: string;
+      /** Text/icon color on `primary` backgrounds (buttons, search submit). */
+      on_primary?: string;
       active?: string;
       surface?: string;
       surface_alt?: string;
@@ -309,8 +356,12 @@ export interface ThemeConfig {
     };
   };
   footer?: {
-    style?: 'network' | 'simple' | 'photo';
+    style?: 'network' | 'simple' | 'photo' | 'institutional';
     title?: LocalizedText;
+    /** Icon-led contact rows (address, phone, giving) for the institutional footer. */
+    contact_items?: ThemeFooterContactItem[];
+    /** Icon-only social links for the institutional footer. */
+    social_links?: ThemeFooterSocialLink[];
     logo_url?: string;
     logo_alt?: LocalizedText;
     logo_href?: string;
@@ -691,6 +742,12 @@ export function isKnownThemeId(themeId: string | null | undefined): boolean {
 
 export function getDefaultThemeId(): ThemeId {
   const ids = getThemeIds();
+  // Optional build-time override (e.g. VITE_DEFAULT_THEME=btaa) so one
+  // checkout can build any bundled theme as the site default.
+  const envDefault = import.meta.env.VITE_DEFAULT_THEME;
+  if (typeof envDefault === 'string' && registry.themes[envDefault]) {
+    return envDefault;
+  }
   return registry.default_theme && registry.themes[registry.default_theme]
     ? registry.default_theme
     : ids[0] || 'default';
@@ -747,6 +804,12 @@ export function getThemeSupportedLocales(themeId: ThemeId): string[] {
 export function getThemeRouteMode(themeId: ThemeId): RouteMode {
   void themeId;
   return 'hash';
+}
+
+export function getThemeColorScheme(themeId: ThemeId): ThemeColorScheme {
+  return getThemeConfig(themeId).branding?.color_scheme === 'dark'
+    ? 'dark'
+    : 'light';
 }
 
 export function getThemeCanonicalUrl(themeId: ThemeId): string | undefined {
@@ -935,8 +998,28 @@ export function applyThemeToDom(themeId: ThemeId): void {
     theme.homepage?.hero_background_image_url
   );
 
+  const colorScheme = getThemeColorScheme(themeId);
+  const onPrimaryHex = normalizeHexColor(
+    theme.branding?.colors?.on_primary,
+    '#FFFFFF'
+  );
+
   document.documentElement.dataset.theme = themeId;
+  document.documentElement.dataset.colorScheme = colorScheme;
+  document.documentElement.style.colorScheme = colorScheme;
   setCssVariable('--color-primary', hexToRgbChannels(primaryHex, '#003C5B'));
+  setCssVariable(
+    '--color-on-primary',
+    hexToRgbChannels(onPrimaryHex, '#FFFFFF')
+  );
+  setCssVariable(
+    '--color-surface-rgb',
+    /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(surfaceColor)
+      ? hexToRgbChannels(surfaceColor, '#FFFFFF')
+      : colorScheme === 'dark'
+        ? '26 26 26'
+        : '255 255 255'
+  );
   setCssVariable('--color-active', hexToRgbChannels(activeHex, '#2563EB'));
   setCssVariable(
     '--font-sans',

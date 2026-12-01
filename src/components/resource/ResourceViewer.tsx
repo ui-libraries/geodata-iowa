@@ -99,7 +99,7 @@ function OgmPreview({ data }: { data: ViewerDocument }) {
       {createElement('ogm-viewer', {
         ref,
         class: 'viewer block h-[600px] w-full',
-        theme: 'light',
+        theme: theme.branding?.color_scheme === 'dark' ? 'dark' : 'light',
         'light-basemap': theme.map?.viewer_light_style || OPEN_FREE_MAP_LIGHT,
         'dark-basemap': theme.map?.viewer_dark_style || OPEN_FREE_MAP_DARK,
         role: 'region',

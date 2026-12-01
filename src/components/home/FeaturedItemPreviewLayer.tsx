@@ -6,6 +6,7 @@ import { useMap } from '../../context/MapLibreContext';
 import type { GeoDocumentDetails } from '../../types/api';
 import { toOgmViewerRecord } from '../../utils/ogmViewerRecord';
 import { useI18n } from '../../hooks/useI18n';
+import { useTheme } from '../../hooks/useTheme';
 export function FeaturedItemPreviewLayer({
   activeIndex,
   featuredDetails,
@@ -21,6 +22,9 @@ export function FeaturedItemPreviewLayer({
 }) {
   const map = useMap();
   const { t } = useI18n();
+  const { theme } = useTheme();
+  const colorScheme =
+    theme.branding?.color_scheme === 'dark' ? 'dark' : 'light';
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const detail = featuredDetails[activeIndex];
@@ -66,7 +70,10 @@ export function FeaturedItemPreviewLayer({
           setFailed(true);
           return;
         }
-        const style = new MapLibreTheme(map.getContainer(), 'light').getStyle();
+        const style = new MapLibreTheme(
+          map.getContainer(),
+          colorScheme
+        ).getStyle();
         style.opacity = opacity;
         active = previewer;
         previewer.onError = () => {
@@ -94,7 +101,14 @@ export function FeaturedItemPreviewLayer({
       map.off('idle', draw);
       reset();
     };
-  }, [map, activeIndex, featuredDetails, featuredInitiated, opacity]);
+  }, [
+    map,
+    activeIndex,
+    featuredDetails,
+    featuredInitiated,
+    opacity,
+    colorScheme,
+  ]);
   return failed ? (
     <p className="discovery-map-status" role="status">
       {errorMessage ?? t('map.overlayError')}

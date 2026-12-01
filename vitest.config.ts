@@ -17,6 +17,10 @@ export default defineConfig({
       threads: { execArgv: ['--no-experimental-webstorage'] },
     },
     setupFiles: ['./src/setupTests.ts'],
+    // Unit tests exercise the OpenGeoMetadata reference starter
+    // (themes/opengeometadata.yaml) regardless of which institution theme
+    // the root theme.yaml currently deploys.
+    env: { VITE_DEFAULT_THEME: 'opengeometadata' },
     css: true,
     reporters: ['default', a11yReporter],
     coverage: {

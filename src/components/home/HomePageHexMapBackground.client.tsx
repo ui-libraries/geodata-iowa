@@ -264,7 +264,7 @@ function SearchHereControl() {
       <button
         type="button"
         onClick={handleSearchHere}
-        className="flex items-center rounded-lg border border-brand bg-brand px-3 py-2 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#002f49] focus:outline-none focus:ring-2 focus:ring-brand-active focus:ring-offset-2"
+        className="flex items-center rounded-lg border border-brand bg-brand px-3 py-2 text-sm font-medium text-on-brand shadow-lg transition-colors hover:bg-[color:var(--button-primary-hover)] focus:outline-none focus:ring-2 focus:ring-brand-active focus:ring-offset-2"
         aria-label="Search in this area"
       >
         <span>Search here</span>

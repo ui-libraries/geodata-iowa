@@ -1,95 +1,105 @@
-id: opengeometadata
-label: OpenGeoMetadata
+id: uiowa
+label: GeoData @ Iowa
 site:
   title:
-    en: OpenGeoMetadata Geoportal
-  short_name: OpenGeoMetadata
+    en: GeoData @ Iowa
+  short_name: GeoData @ Iowa
   description:
-    en: A configurable geospatial discovery site for a fictitious OpenGeoMetadata institution.
-  canonical_url: https://opengeometadata.github.io/ogm-discovery
+    en: Discover historical maps, aerial photography and geospatial data from the University of Iowa Libraries.
+  canonical_url: https://www.lib.uiowa.edu/
   locale: en
   supported_locales:
     - en
   show_locale_selector: false
-  show_theme_selector: true
+  # Hide the theme switcher on the production Iowa site even though the
+  # reference variations in themes/ enable it.
+  show_theme_selector: false
   routing:
     mode: hash
   icons:
-    manifest: /theme-icons/opengeometadata/manifest.webmanifest
-    favicon: /theme-icons/opengeometadata/favicon.ico
-    favicon_svg: /theme-icons/opengeometadata/favicon.svg
-    apple_touch_icon: /theme-icons/opengeometadata/apple-touch-icon-180x180.png
+    manifest: /theme-icons/uiowa/manifest.webmanifest
+    favicon: /theme-icons/uiowa/favicon.ico
+    favicon_svg: /theme-icons/uiowa/favicon.svg
+    apple_touch_icon: /theme-icons/uiowa/apple-touch-icon-180x180.png
     pwa:
-      - src: /theme-icons/opengeometadata/pwa-64x64.png
+      - src: /theme-icons/uiowa/pwa-64x64.png
         sizes: 64x64
         type: image/png
-      - src: /theme-icons/opengeometadata/pwa-192x192.png
+      - src: /theme-icons/uiowa/pwa-192x192.png
         sizes: 192x192
         type: image/png
-      - src: /theme-icons/opengeometadata/pwa-512x512.png
+      - src: /theme-icons/uiowa/pwa-512x512.png
         sizes: 512x512
         type: image/png
   manifest:
     display: standalone
-    background_color: '#F6F0D8'
-    theme_color: '#111111'
+    background_color: '#111111'
+    theme_color: '#000000'
 institution:
-  name: OpenGeoMetadata
-  logo_url: /opengeometadata-bauhaus-logo.svg
+  name: University of Iowa Libraries
+  logo_url: /uiowa-block-iowa-gold.svg
   logo_alt:
-    en: OpenGeoMetadata geometric logo
+    en: University of Iowa
   logo_lockup:
     separator: pipe
     right_text:
-      en: OpenGeoMetadata
+      en: GeoData @ Iowa
     right_text_style:
-      font_family: '"Work Sans", Futura, "Avenir Next", Arial, sans-serif'
-      font_weight: 800
+      font_family: '"Roboto", Arial, sans-serif'
+      font_weight: 700
       letter_spacing: '0'
     subtext:
-      en: Geospatial Discovery School
+      en: University Libraries
     subtext_style:
-      font_family: '"Work Sans", Futura, "Avenir Next", Arial, sans-serif'
+      font_family: '"Roboto Condensed", "Arial Narrow", Arial, sans-serif'
       font_weight: 700
       letter_spacing: 0.16em
   header:
-    logo_height_rem: 4.25
-    lockup_gap_rem: 0.85
-    lockup_separator_height_rem: 3.25
-    lockup_text_size_rem: 1.85
+    logo_height_rem: 2.75
+    lockup_gap_rem: 1
+    lockup_separator_height_rem: 2.75
+    lockup_text_size_rem: 1.75
   hero_text:
-    en: Search maps and data through a precise, modular discovery studio.
+    en: Explore Iowa through maps, aerial photography and geospatial data.
   hero_description:
-    en: This default theme is intentionally fictitious so new adopters can start from a clean, branded example before comparing the institutional variations in themes/.
+    en: GeoData @ Iowa is the University of Iowa Libraries’ discovery portal for historical maps, county aerial photography indexes and geospatial resources, searchable by place, time and keyword.
 branding:
+  # Dark scheme modeled on GeoBlacklight's dark mode: charcoal surfaces,
+  # light text, dark basemaps and dark OGM Viewer chrome, with Iowa gold
+  # (#FFCD00) for actions, links and focus.
+  color_scheme: dark
   colors:
-    primary: '#111111'
-    active: '#0057B8'
-    surface: '#FFFDF3'
-    surface_alt: '#F6D94D'
-    text: '#141414'
-    muted: '#5A5547'
-    border: '#1E1E1E'
-    page_background: '#F6F0D8'
-    header_background: '#FFFDF3'
-    header_text: '#111111'
-    utility_background: '#111111'
-    utility_text: 'rgba(255, 253, 243, 0.94)'
-    hero_panel_background: 'rgba(255, 253, 243, 0.92)'
-    hero_panel_accent: '#D52B1E'
-    footer_overlay: 'rgba(17, 17, 17, 0.9)'
-    footer_panel_background: 'rgba(246, 217, 77, 0.14)'
-    button_primary_hover: '#D52B1E'
-    button_secondary_background: '#FFFDF3'
-    button_secondary_hover: '#F6D94D'
-    button_secondary_text: '#111111'
-    button_secondary_border: '#111111'
-    lockup_background: '#F6D94D'
-    lockup_foreground: '#111111'
+    primary: '#FFCD00'
+    on_primary: '#000000'
+    active: '#FFCD00'
+    surface: '#1A1A1A'
+    surface_alt: '#262626'
+    text: '#F2F2F2'
+    muted: '#BBBCBC'
+    border: '#3D3D3D'
+    page_background: '#111111'
+    header_background: '#000000'
+    header_text: '#FFFFFF'
+    utility_background: '#151515'
+    utility_text: '#FFFFFF'
+    hero_panel_background: 'rgba(17, 17, 17, 0.92)'
+    hero_panel_accent: '#FFCD00'
+    footer_overlay: 'rgba(0, 0, 0, 0.9)'
+    footer_panel_background: 'rgba(255, 255, 255, 0.06)'
+    button_primary_hover: '#E6B800'
+    button_secondary_background: '#1A1A1A'
+    button_secondary_hover: '#2A2A2A'
+    button_secondary_text: '#FFFFFF'
+    button_secondary_border: '#63666A'
+    lockup_background: '#000000'
+    lockup_foreground: '#FFCD00'
   fonts:
-    sans: '"Work Sans", Futura, "Avenir Next", Arial, sans-serif'
-    heading: '"Work Sans", Futura, "Avenir Next", Arial, sans-serif'
-    ui: '"Work Sans", Futura, "Avenir Next", Arial, sans-serif'
+    sans: '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif'
+    heading: '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif'
+    ui: '"Roboto Condensed", "Arial Narrow", Arial, sans-serif'
+  assets:
+    font_stylesheets:
+      - https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Condensed:wght@400;700&display=swap
 api:
   base_url: https://ogm.geo4lib.app/api/v1/
   search_path: /search
@@ -100,19 +110,32 @@ api:
   home_blog_posts_path: /home/blog-posts
   turnstile_status_path: /turnstile/status
   turnstile_verify_path: /turnstile/verify
-  client_name: opengeometadata-viewer
-  default_query_params: []
+  client_name: geodata-iowa
+  # Scope every search, facet, suggestion and map request to University of
+  # Iowa records. When switching to the BTAA-GIN API, update base_url and
+  # keep this filter (the parameter name is shared).
+  default_query_params:
+    - include_filters[schema_provider_s][]=University of Iowa
 navigation:
   utility_links:
-    - href: /search?q=
+    - href: https://www.lib.uiowa.edu/
       label:
-        en: Catalog
-      external: false
+        en: University Libraries
+      external: true
+    - href: https://www.lib.uiowa.edu/hours
+      label:
+        en: Hours
+      external: true
+    - href: https://www.lib.uiowa.edu/help
+      label:
+        en: Help
+      external: true
   cta:
-    href: /search?q=
+    href: https://uiowa.edu
     label:
-      en: Search
-    external: false
+      en: University of Iowa
+    external: true
+  cta_style: utility
   links:
     - href: /search?q=
       label:
@@ -122,104 +145,220 @@ navigation:
       label:
         en: Bookmarks
       external: false
+    - href: https://www.lib.uiowa.edu/contact
+      label:
+        en: Ask a Librarian
+      external: true
 homepage:
+  hero_map:
+    # Centered west of Iowa so the state sits beside the intro panel.
+    center:
+      - 42.0
+      - -100.5
+    zoom: 6
+    initial_pan_px:
+      - 0
+      - 0
   hero_actions:
     - href: /search?q=
       label:
-        en: Search resources
+        en: Search the collection
+      external: false
+    - href: /search?q=&include_filters%5Bgbl_resourceClass_sm%5D%5B%5D=Imagery
+      label:
+        en: Browse aerial photography
       external: false
   featured_items:
-    - id: a10a0f50-994e-0134-2096-0050569601ca-c
+    - id: b1g_03d_21595_882298
       camera:
         mode: fitBounds
+        maxZoom: 12
+        padding:
+          - 48
+          - 48
         duration: 1.5
-    - id: c69b75a12ca64324a0109d48db735f6d_0
+    - id: b1g_03d_21595_106189
       camera:
-        mode: flyTo
-        minZoom: 3
+        mode: fitBounds
+        maxZoom: 7
+        padding:
+          - 48
+          - 48
+        duration: 1.5
+    - id: b1g_03d_9569_118115
+      camera:
+        mode: fitBounds
+        maxZoom: 15
+        padding:
+          - 48
+          - 48
+        duration: 1.5
+    - id: b1g_03d_3506_101325
+      camera:
+        mode: fitBounds
         maxZoom: 10
         padding:
-          - 24
-          - 24
-        verticalOffsetPx: -120
-        duration: 1
+          - 48
+          - 48
+        duration: 1.5
   collection_spotlights:
     - title:
-        en: Primary Shapes, Real Places
+        en: Historical maps of Iowa
       description:
-        en: Start with historical maps and public datasets to see how a small institution can feature curated searches without changing application code.
-      collection_url: /search?q=historical%20map
+        en: Trace how Iowa’s towns, rail lines and roads took shape through city plats, county atlases and state transportation maps from the University of Iowa Libraries.
+      collection_url: /search?q=&include_filters%5Bgbl_resourceClass_sm%5D%5B%5D=Maps
       collection_label:
         en: Explore historical maps
-      browse_url: /search?q=historical%20map&view=gallery&per_page=20
+      browse_url: /search?q=&include_filters%5Bgbl_resourceClass_sm%5D%5B%5D=Maps&view=gallery&per_page=20
       browse_label:
-        en: Browse gallery
+        en: Browse the map gallery
       featured_item_title:
-        en: Historical map discovery
-      featured_item_url: /search?q=historical%20map&view=gallery&per_page=20
-      image_src: /historical-maps-featured.png
+        en: Iowa City and its environs, 1854
+      featured_item_url: /resources/b1g_03d_21595_882298
+      # IIIF image from the UI Digital Library (OGM API thumbnails for Iowa
+      # maps are still placeholders).
+      image_src: https://digital.lib.uiowa.edu/iiif/2/L19mb3htbC9kYXRhc3RyZWFtL3VpJTNBc2hlZXRtYXBzXzc2JTJCSlAyJTJCSlAyLjA%3D~ui-prod/full/!900,900/0/default.jpg
       image_alt:
-        en: Historical map illustration
+        en: The 1854 map of Iowa City and its environs
     - title:
-        en: Modular Urban Layers
+        en: Aerial photography indexes
       description:
-        en: Use spotlight blocks to frame the kinds of records your institution wants users to find first, from city basemaps to field data.
-      collection_url: /search?q=urban%20base%20layers
+        en: Find county aerial photomosaic indexes from the 1930s onward to see how Iowa’s farmland, rivers and communities changed across the twentieth century.
+      collection_url: /search?q=&include_filters%5Bgbl_resourceClass_sm%5D%5B%5D=Imagery
       collection_label:
-        en: Explore urban layers
-      browse_url: /search?q=urban%20base%20layers&view=gallery&per_page=20
+        en: Explore aerial photography
+      browse_url: /search?q=&include_filters%5Bgbl_resourceClass_sm%5D%5B%5D=Imagery&view=gallery&per_page=20
       browse_label:
-        en: Browse urban layers
+        en: Browse imagery
       featured_item_title:
-        en: Urban data discovery
-      featured_item_url: /search?q=urban%20base%20layers&view=gallery&per_page=20
-      image_src: /urban-base-layers-featured.png
+        en: Lyon County, Iowa, 1938, aerial photomosaic index
+      featured_item_url: /resources/b1g_03d_3506_101325
+      image_src: https://ogm.geo4lib.app/api/v1/resources/b1g_03d_3506_101325/thumbnail
       image_alt:
-        en: Building footprint map illustration
+        en: Thumbnail of the 1938 Lyon County aerial photomosaic index
       reverse: true
   partner_institutions: []
   blog:
     enabled: false
 footer:
-  style: simple
+  style: institutional
   title:
-    en: OpenGeoMetadata
-  logo_url: /opengeometadata-bauhaus-logo.svg
+    en: University Libraries
+  logo_url: /uiowa-block-iowa-gold.svg
   logo_alt:
-    en: OpenGeoMetadata geometric logo
+    en: University of Iowa
+  logo_href: https://uiowa.edu
+  contact_items:
+    - icon: map-pin
+      label:
+        en: 100 Main Library (LIB)
+      href: https://maps.uiowa.edu/?id=1890#!m/579350?ce/57310?ct/51247
+      external: true
+    - icon: map
+      label:
+        en: 125 West Washington St, Iowa City, IA 52242-1420
+      href: https://goo.gl/maps/j5BbExWspEbe7rXb6
+      external: true
+    - icon: phone
+      label:
+        en: 319-335-5299 (Main Library Service Desk)
+      href: tel:319-335-5299
+    - icon: users
+      label:
+        en: Contact us
+      href: https://www.lib.uiowa.edu/contact
+      external: true
+    - icon: smile
+      label:
+        en: Thank a Librarian
+      href: https://www.lib.uiowa.edu/people/thank-a-librarian
+      external: true
+    - icon: gift
+      label:
+        en: Give a gift to the Libraries
+      href: https://www.lib.uiowa.edu/giving
+      external: true
+  social_links:
+    - network: instagram
+      href: https://www.lib.uiowa.edu/azsearch/social/
+      label:
+        en: UI Libraries on Instagram
+    - network: facebook
+      href: https://www.lib.uiowa.edu/azsearch/social/#facebook
+      label:
+        en: UI Libraries on Facebook
+    - network: x
+      href: https://www.lib.uiowa.edu/azsearch/social/#twitter
+      label:
+        en: UI Libraries on X (formerly Twitter)
+    - network: tumblr
+      href: https://www.lib.uiowa.edu/azsearch/social/#tumblr
+      label:
+        en: UI Libraries on Tumblr
+    - network: youtube
+      href: https://www.lib.uiowa.edu/azsearch/social/#youtube
+      label:
+        en: UI Libraries on YouTube
+    - network: blog
+      href: https://blog.lib.uiowa.edu/
+      label:
+        en: UI Libraries blogs
   link_groups:
-    - title:
-        en: Explore
-      links:
-        - href: /search?q=
+    - links:
+        - href: https://www.lib.uiowa.edu/hours
           label:
-            en: Search
-          external: false
-        - href: /bookmarks
+            en: Libraries hours
+          external: true
+        - href: https://www.lib.uiowa.edu/locations
           label:
-            en: Bookmarks
-          external: false
+            en: Libraries locations
+          external: true
+        - href: https://www.lib.uiowa.edu/news
+          label:
+            en: News & events
+          external: true
+        - href: https://www.lib.uiowa.edu/help
+          label:
+            en: Help using the Libraries
+          external: true
+        - href: https://www.lib.uiowa.edu/help/disabilities
+          label:
+            en: Assistance for people with disabilities
+          external: true
   copyright:
-    en: OpenGeoMetadata fictitious starter theme.
-  show_api_debug: true
+    en: '{year} The University of Iowa'
+  bottom_links:
+    - href: https://uiowa.edu/privacy
+      label:
+        en: Privacy Notice
+      external: true
+    - href: https://opsmanual.uiowa.edu/community-policies/nondiscrimination-statement
+      label:
+        en: UI Nondiscrimination Statement
+      external: true
+    - href: https://accessibility.uiowa.edu/
+      label:
+        en: Accessibility
+      external: true
+  show_api_debug: false
 
-# Discovery-owned interactive maps. Existing hero/camera coordinates retain
-# their historical [latitude, longitude] and 256px zoom conventions.
+# Discovery maps default to OpenFreeMap Dark to match the dark color scheme
+# (GeoBlacklight swaps its viewers to dark basemaps the same way).
 map:
-  default_basemap: openFreeMap
-  fallback_basemap: openFreeMap
+  default_basemap: openFreeMapDark
+  fallback_basemap: openFreeMapDark
   viewer_light_style: https://tiles.openfreemap.org/styles/liberty
   viewer_dark_style: https://tiles.openfreemap.org/styles/dark
   basemaps:
-    - id: openFreeMap
-      label:
-        en: OpenFreeMap Liberty
-      style_url: https://tiles.openfreemap.org/styles/liberty
-    - id: openFreeMapPositron
-      label:
-        en: OpenFreeMap Positron
-      style_url: https://tiles.openfreemap.org/styles/positron
     - id: openFreeMapDark
       label:
         en: OpenFreeMap Dark
       style_url: https://tiles.openfreemap.org/styles/dark
+    - id: openFreeMapPositron
+      label:
+        en: OpenFreeMap Positron
+      style_url: https://tiles.openfreemap.org/styles/positron
+    - id: openFreeMap
+      label:
+        en: OpenFreeMap Liberty
+      style_url: https://tiles.openfreemap.org/styles/liberty

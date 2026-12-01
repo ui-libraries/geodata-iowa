@@ -5,6 +5,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { useI18n } from '../../hooks/useI18n';
 import { isAbsoluteUrl, resolveThemeAssetUrl } from '../../utils/themeUrls';
 import { buildThemeHomePath } from '../../utils/appRoutes';
+import { InstitutionalFooter } from './InstitutionalFooter';
 
 interface FooterProps {
   id?: string;
@@ -77,7 +78,7 @@ export default function Footer({ id }: FooterProps) {
     theme.institution.name;
   const addressLines = theme.footer?.address_lines || [];
   const copyright =
-    text(theme.footer?.copyright) ||
+    text(theme.footer?.copyright, { year: currentYear }) ||
     `${currentYear} ${theme.institution.name}. ${t('common.allRightsReserved')}`;
   const originalRecordUrl =
     interpolateUrlTemplate(theme.footer?.original_record_url_template, id) ||
@@ -102,10 +103,71 @@ export default function Footer({ id }: FooterProps) {
       }`}
     />
   ) : null;
-  const showThemeSelector = themeSelectorEnabled && themes.length > 1;
+  // An explicit `site.show_theme_selector: false` on the active theme hides
+  // the switcher even when other bundled themes enable it.
+  const showThemeSelector =
+    themeSelectorEnabled &&
+    theme.site?.show_theme_selector !== false &&
+    themes.length > 1;
   const showLocaleSelector =
     theme.site?.show_locale_selector === true && locales.length > 1;
   const showApiDebug = theme.footer?.show_api_debug === true;
+
+  if (footerStyle === 'institutional') {
+    const selectClass =
+      'min-w-0 max-w-full rounded border border-gray-300 bg-white px-2 py-1 text-sm text-gray-900';
+    const utilityControls =
+      showThemeSelector || showLocaleSelector ? (
+        <>
+          {showThemeSelector ? (
+            <label className="flex min-w-0 max-w-full flex-wrap items-center gap-2 text-xs uppercase tracking-wider">
+              <span>{t('common.theme')}</span>
+              <select
+                value={themeId}
+                onChange={(event) => {
+                  const nextThemeId = event.target.value;
+                  if (nextThemeId === themeId) return;
+                  setThemeId(nextThemeId);
+                  window.location.assign(buildThemeHomePath(nextThemeId));
+                }}
+                className={selectClass}
+              >
+                {themes.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          {showLocaleSelector ? (
+            <label className="flex items-center gap-2 text-xs uppercase tracking-wider">
+              <span>{t('common.language')}</span>
+              <select
+                value={locale}
+                onChange={(event) => setLocale(event.target.value)}
+                className={selectClass}
+              >
+                {locales.map((item) => (
+                  <option key={item} value={item}>
+                    {item.toUpperCase()}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+        </>
+      ) : null;
+
+    return (
+      <InstitutionalFooter
+        copyright={copyright}
+        originalRecordUrl={originalRecordUrl}
+        originalRecordLabel={originalRecordLabel}
+        utilityControls={utilityControls}
+      />
+    );
+  }
 
   return (
     <footer className={outerClass}>

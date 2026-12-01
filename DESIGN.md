@@ -131,6 +131,20 @@ interface into a poster.
 
 Institution-specific themes may swap the brand colors, but the role structure should remain stable: one anchor brand color, one energetic interactive accent, and a predominantly neutral reading environment. BTAA and other institutional examples can remain calmer than the starter theme when their brand systems call for it.
 
+### Dark color scheme
+
+Themes may set `branding.color_scheme: dark`. The dark scheme follows GeoBlacklight's dark mode: charcoal page and panels, near-white text, quiet borders, dark basemaps and dark viewer chrome. Shared components keep their existing Tailwind classes; the palette inverts through CSS variables, so do not add per-component `dark:` variants or theme-ID branches.
+
+- Keep three tonal steps: page (darkest), surface (cards, panels, inputs) and surface-alt (hover, subtle sections). Separate them with borders, not shadows.
+- Text on dark surfaces must stay at WCAG AA or better. Muted text should be a light cool gray, not mid-gray.
+- Use one saturated accent for actions, links and focus. When the accent is light (for example gold), set `on_primary` to black so primary buttons stay legible.
+- Solid colored badges and buttons (shade 500+) keep their light-mode color with white text in dark mode.
+- Pair the dark scheme with a dark default basemap. Footprints, hexes and selections must stay visible on it.
+
+### GeoData @ Iowa (default theme)
+
+GeoData @ Iowa uses the University of Iowa brand on the dark scheme: black header (#000000), page #111111, surfaces #1A1A1A / #262626, borders #3D3D3D, text #F2F2F2, muted Cool Gray 4 (#BBBCBC), and Iowa Gold (#FFCD00) as both `primary` (with black `on_primary`) and `active`. The official Block IOWA wordmark appears in gold on black only, never on gold or light backgrounds, and is never recolored or distorted. Do not set gold text on white or white text on gold. Typography is Roboto, with Roboto Condensed for compact uppercase UI labels.
+
 ## Typography
 
 Typography should be dependable, compact, and highly readable. The default voice is a modern institutional sans serif with clear hierarchy and enough warmth to keep the interface from feeling bureaucratic.
@@ -184,10 +198,11 @@ The overall impression should be sturdy, quiet, and intentionally understated.
 - **Result Cards and Lists:** Lead with title, resource type, institution, and thumbnail when available. Metadata should support the title, not compete with it.
 - **Thumbnail fallbacks:** Show the resource-class icon for missing, restricted, or failed thumbnails. Never display the API's text-only "Thumbnail unavailable" image. Preserve the thumbnail frame so fallback icons do not shift the card layout.
 - **Maps:** Default to OpenFreeMap Liberty with visible provider attribution and theme-configured MapLibre styles. Base maps, hex maps, and overlays should stay visually calm. The cartographic layer should help orientation and discovery, not overwhelm the surrounding UI. Empty, loading, and no-geometry states should remain legible and useful.
-- **Resource previews:** OGM Viewer owns the map/image tabs, layer controls, fullscreen mode, and feature inspection within the existing resource preview frame. Use its light theme to match the page, hide its duplicate record title, and keep the frame full-width at 600px high. Discovery and homepage maps retain their existing presentation.
+- **Resource previews:** OGM Viewer owns the map/image tabs, layer controls, fullscreen mode, and feature inspection within the existing resource preview frame. Use its light theme to match the page (its dark theme when the theme uses the dark color scheme), hide its duplicate record title, and keep the frame full-width at 600px high. Discovery and homepage maps retain their existing presentation.
 - **Metadata Tables:** Favor alignment, consistent label treatment, and easy copyability. Dense detail is acceptable if it stays well grouped.
 - **Footer:** The footer is a utility space for partner links, help, policies, localization, and optional theme switching. It should feel structured and dependable rather than promotional.
 - A branded footer may use photography or a stronger atmospheric treatment if the information hierarchy stays clear and text contrast remains solid.
+- The `institutional` footer mirrors a university library's own web footer: wordmark, unit name and icon-led contact rows (accent-colored links) on one side; square icon social links and a plain link list on the other; small copyright and pipe-separated policy links underneath. Social icons need accessible names from config. On narrow screens the two columns stack.
 - **Motion:** Use brief, meaningful motion for reveals, loading transitions, and map-related context shifts. Avoid decorative animation loops or exaggerated easing.
 
 ## Do's and Don'ts
@@ -208,7 +223,9 @@ The overall impression should be sturdy, quiet, and intentionally understated.
 Discovery maps use MapLibre in flat Mercator view, without rotation or pitch.
 Retain cooperative scrolling, keyboard navigation, and reduced-motion behavior.
 OpenFreeMap Liberty is the default discovery basemap, with Positron and Dark
-as additional choices. OGM Viewer uses explicit OpenFreeMap styles.
+as additional choices. Dark-scheme themes default to OpenFreeMap Dark and render
+MapLibre controls, popups and attribution on dark surfaces. OGM Viewer uses
+explicit OpenFreeMap styles.
 
 Reserve the bottom attribution strip and the provider-logo area above it on
 all map sizes. Provider attribution must never collapse. Place hero/carousel overlays above this

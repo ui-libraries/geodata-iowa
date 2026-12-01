@@ -344,6 +344,7 @@ async function main() {
   const registry = await loadThemeRegistry();
   const themeId =
     process.env.OGM_THEME ||
+    process.env.VITE_DEFAULT_THEME ||
     registry.default_theme ||
     Object.keys(registry.themes)[0];
   const theme = registry.themes[themeId];

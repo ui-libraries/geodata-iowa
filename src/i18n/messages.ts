@@ -203,6 +203,7 @@ export const messages = {
     },
     footer: {
       lastApiRequest: 'Last API Request:',
+      socialLinks: 'Social media',
     },
     home: {
       openMedia: 'Open featured media',
@@ -354,6 +355,7 @@ export const messages = {
     },
     footer: {
       lastApiRequest: 'Última solicitud a la API:',
+      socialLinks: 'Redes sociales',
     },
     home: {
       openMedia: 'Abrir contenido destacado',

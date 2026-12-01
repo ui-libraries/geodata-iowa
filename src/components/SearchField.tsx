@@ -873,10 +873,10 @@ export function SearchField({
           </div>
 
           <div className="flex shrink-0 items-center p-1">
-            <div className="inline-flex overflow-hidden rounded-md bg-brand text-white">
+            <div className="inline-flex overflow-hidden rounded-md bg-brand text-on-brand">
               <button
                 type="submit"
-                className="inline-flex items-center px-3 py-3 text-sm font-medium transition-colors hover:bg-brand/90 focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-inset sm:px-4"
+                className="inline-flex items-center px-3 py-3 text-sm font-medium transition-colors hover:bg-brand/90 focus:outline-none focus:ring-2 focus:ring-on-brand/70 focus:ring-inset sm:px-4"
                 aria-label="Submit search"
               >
                 <span>Search</span>
@@ -886,7 +886,7 @@ export function SearchField({
                 <button
                   type="button"
                   onClick={handleAdvancedSearchClick}
-                  className={`inline-flex items-center border-l border-white/20 px-3 py-3 transition-colors focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-inset ${
+                  className={`inline-flex items-center border-l border-on-brand/20 px-3 py-3 transition-colors focus:outline-none focus:ring-2 focus:ring-on-brand/70 focus:ring-inset ${
                     isAdvancedSearchOpen
                       ? 'bg-brand/80 hover:bg-brand/75'
                       : 'hover:bg-brand/90'

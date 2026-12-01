@@ -33,7 +33,9 @@ function SpotlightPreview({
         </>
       )}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-brand/90 px-4 py-3 shadow-md backdrop-blur-[1px]">
-        <p className="text-sm font-semibold text-white">{featuredItemTitle}</p>
+        <p className="text-sm font-semibold text-on-brand">
+          {featuredItemTitle}
+        </p>
       </div>
     </div>
   );

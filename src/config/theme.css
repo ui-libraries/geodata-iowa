@@ -28,6 +28,8 @@
   --button-secondary-border: #d5dee6;
   --footer-bg-image: none;
   --hero-bg-image: none;
+  --color-on-primary: 255 255 255;
+  --color-surface-rgb: 255 255 255;
 }
 
 /* Logo lockup text: explicit hex bg + color for axe/Pa11y contrast checks.
@@ -323,6 +325,148 @@ textarea {
   color: var(--color-muted);
   font-size: 0.9rem;
 }
+/* ------------------------------------------------------------------------
+   Institutional footer (footer.style: institutional). Colors come from the
+   header/utility/active theme roles so any theme can adopt the layout.
+   ------------------------------------------------------------------------ */
+.theme-footer-institutional {
+  background-color: var(--color-utility-bg);
+  color: var(--color-utility-text);
+}
+.theme-footer-institutional a.theme-footer-accent-link {
+  color: rgb(var(--color-active));
+  text-underline-offset: 3px;
+}
+.theme-footer-institutional a.theme-footer-accent-link:hover {
+  text-decoration: underline;
+}
+.theme-footer-institutional a.theme-footer-plain-link {
+  color: var(--color-utility-text);
+  text-underline-offset: 3px;
+}
+.theme-footer-institutional a.theme-footer-plain-link:hover {
+  color: rgb(var(--color-active));
+  text-decoration: underline;
+}
+.theme-footer-institutional a:focus-visible {
+  outline: 2px solid rgb(var(--color-active));
+  outline-offset: 3px;
+}
+.theme-footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.375rem;
+  background-color: var(--color-utility-text);
+  color: var(--color-utility-bg);
+  transition: background-color 150ms ease;
+}
+.theme-footer-social-link:hover {
+  background-color: rgb(var(--color-active));
+}
+.theme-footer-bottom-links li + li {
+  border-left: 1px solid
+    color-mix(in srgb, var(--color-utility-text) 35%, transparent);
+}
+
+/* ------------------------------------------------------------------------
+   Dark color scheme (branding.color_scheme: dark).
+   Tailwind palette inversion lives in tailwind.config.js; these rules cover
+   the pieces that are not palette-driven.
+   ------------------------------------------------------------------------ */
+:root[data-color-scheme='dark'] .bg-white\/10,
+:root[data-color-scheme='dark'] .hover\:bg-white\/10:hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+:root[data-color-scheme='dark'] .bg-white\/20 {
+  background-color: rgb(255 255 255 / 0.2);
+}
+:root[data-color-scheme='dark'] .hover\:bg-black\/5:hover {
+  background-color: rgb(255 255 255 / 0.08);
+}
+:root[data-color-scheme='dark'] .bg-black\/15 {
+  background-color: rgb(255 255 255 / 0.2);
+}
+:root[data-color-scheme='dark'] .prose {
+  --tw-prose-body: var(--color-text);
+  --tw-prose-headings: var(--color-text);
+  --tw-prose-lead: var(--color-muted);
+  --tw-prose-links: rgb(var(--color-active));
+  --tw-prose-bold: var(--color-text);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: var(--color-border);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-text);
+  --tw-prose-quote-borders: var(--color-border);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: var(--color-text);
+  --tw-prose-pre-code: var(--color-text);
+  --tw-prose-pre-bg: var(--color-surface-alt);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+}
+:root[data-color-scheme='dark'] .theme-hero-panel {
+  border-color: var(--color-border);
+  box-shadow:
+    0 20px 46px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+:root[data-color-scheme='dark'] ::selection {
+  background-color: rgb(var(--color-active) / 0.35);
+}
+
+/* MapLibre chrome follows GeoBlacklight's dark viewer: charcoal controls,
+   light glyphs, muted attribution. */
+:root[data-color-scheme='dark'] .maplibregl-ctrl-group,
+:root[data-color-scheme='dark'] .discovery-map-logo,
+:root[data-color-scheme='dark'] .discovery-map-status,
+:root[data-color-scheme='dark'] .maplibregl-popup-content {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+:root[data-color-scheme='dark'] .maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-border);
+}
+:root[data-color-scheme='dark'] .maplibregl-ctrl button .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(1.1);
+}
+:root[data-color-scheme='dark']
+  .maplibregl-ctrl-group
+  button:not(:disabled):hover {
+  background-color: var(--color-surface-alt);
+}
+:root[data-color-scheme='dark'] .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background-color: rgb(0 0 0 / 0.65);
+  color: #d6d6d6;
+}
+:root[data-color-scheme='dark'] .maplibregl-ctrl-attrib a {
+  color: #e6e6e6;
+}
+:root[data-color-scheme='dark'] .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+:root[data-color-scheme='dark'] .maplibregl-popup-tip {
+  border-top-color: var(--color-surface);
+  border-bottom-color: var(--color-surface);
+}
+:root[data-color-scheme='dark'] .discovery-basemap-switcher,
+:root[data-color-scheme='dark'] .discovery-map-control input,
+:root[data-color-scheme='dark'] .discovery-map .maplibregl-popup-content {
+  color: var(--color-text);
+}
+:root[data-color-scheme='dark'] .discovery-basemap-options input {
+  accent-color: rgb(var(--color-active));
+}
+:root[data-color-scheme='dark'] .discovery-map button:focus-visible,
+:root[data-color-scheme='dark'] .discovery-map a:focus-visible,
+:root[data-color-scheme='dark'] .discovery-map select:focus-visible,
+:root[data-color-scheme='dark'] .discovery-basemap-options input:focus-visible {
+  outline-color: rgb(var(--color-active));
+}
+
 @media (max-width: 767px) {
   .collection-intro-grid,
   .collection-pathways {

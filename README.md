@@ -77,10 +77,92 @@ and component customization guidance, see
 The main configuration file is `theme.yaml`. It should read like a complete
 starter site for one institution, not a packed list of every example.
 
-The default theme is `opengeometadata`, a fictitious OpenGeoMetadata institution
-with a Bauhaus-inspired starter palette. Additional examples live as one theme
-per file in `themes/`, including `themes/btaa.yaml` as the reference preset for
-BTAA Geoportal behavior and localization.
+The default theme is `uiowa`, **GeoData @ Iowa** for the University of Iowa
+Libraries: a dark, GeoBlacklight-style interface in Iowa black and gold, scoped
+to University of Iowa records. The fictitious OpenGeoMetadata starter (Bauhaus
+palette) now lives in `themes/opengeometadata.yaml` and is still the theme the
+unit tests run against. Additional examples live as one theme per file in
+`themes/`, including `themes/btaa.yaml` as the reference preset for BTAA
+Geoportal behavior and localization.
+
+Set `VITE_DEFAULT_THEME=<theme-id>` at build time to make a different bundled
+theme the site default without editing `theme.yaml`
+(`npm run generate:site` honors it too, after `OGM_THEME`).
+
+### Scoping to one institution (GeoData @ Iowa)
+
+`api.default_query_params` is appended to every search, facet, suggestion and
+H3 map request. GeoData @ Iowa uses it to show only University of Iowa records:
+
+```yaml
+api:
+  base_url: https://ogm.geo4lib.app/api/v1/
+  default_query_params:
+    - include_filters[schema_provider_s][]=University of Iowa
+```
+
+When the portal moves to the BTAA-GIN API, change `api.base_url` (and any
+endpoint paths that differ) and keep the same provider filter.
+
+### Dark color scheme
+
+Set `branding.color_scheme: dark` to render a theme in dark mode, following
+GeoBlacklight's dark theme:
+
+- `applyThemeToDom` writes `data-color-scheme="dark"` on `<html>`. Tailwind's
+  gray/slate and color palettes are CSS variables (see `tailwind.config.js`);
+  in dark mode their ramps invert (`gray-50` becomes a charcoal surface,
+  `gray-900` becomes near-white text). Opaque `bg-white` panels use
+  `branding.colors.surface`. Solid backgrounds at shade 500 and above
+  (`bg-blue-600`, `bg-slate-900`) keep their light-mode values so white text on
+  them stays legible.
+- OGM Viewer resource previews and featured homepage layers switch to their
+  dark theme and use `map.viewer_dark_style`. MapLibre controls, popups and
+  attribution use dark chrome.
+- Pair it with a dark default basemap, such as `map.default_basemap:
+openFreeMapDark`, and dark `branding.colors` roles.
+
+`branding.colors.on_primary` (default `#FFFFFF`) sets the text and icon color
+on `primary` backgrounds such as the search submit button and primary calls to
+action. Iowa uses a gold `primary` with black `on_primary`.
+
+### Institutional footer
+
+`footer.style: institutional` renders a university-library footer: wordmark,
+unit name and icon-led contact rows on the left; icon social links and plain
+link lists on the right; copyright and policy links underneath. It uses the
+`utility_background`, `utility_text` and `active` color roles.
+
+```yaml
+footer:
+  style: institutional
+  title: { en: University Libraries }
+  logo_url: /uiowa-block-iowa-gold.svg
+  contact_items: # icon: building | map | map-pin | phone | mail | users |
+    #               smile | gift | clock | help | accessibility | link
+    - icon: phone
+      label: { en: 319-335-5299 (Main Library Service Desk) }
+      href: tel:319-335-5299
+  social_links: # network: instagram | facebook | x | tumblr | youtube |
+    #             pinterest | flickr | rss | blog | link
+    - network: instagram
+      href: https://www.lib.uiowa.edu/azsearch/social/
+      label: { en: UI Libraries on Instagram } # accessible name
+  link_groups:
+    - links: # title is optional in this style
+        - href: https://www.lib.uiowa.edu/hours
+          label: { en: Libraries hours }
+          external: true
+  copyright: { en: '{year} The University of Iowa' } # {year} = current year
+  bottom_links:
+    - href: https://uiowa.edu/privacy
+      label: { en: Privacy Notice }
+      external: true
+```
+
+`footer.copyright` supports a `{year}` placeholder in every footer style. An
+explicit `site.show_theme_selector: false` on the active theme hides the footer
+theme switcher even when other bundled themes enable it.
 
 Theme configuration controls:
 
@@ -209,6 +291,8 @@ Common variables:
 - `VITE_TURNSTILE_ENABLED`: enables or disables Turnstile checks.
 - `VITE_TURNSTILE_SITE_KEY`: Cloudflare Turnstile site key.
 - `VITE_TURNSTILE_ACTION`: Turnstile action name.
+- `VITE_DEFAULT_THEME`: optional bundled theme ID to use as the site default
+  instead of the root `theme.yaml` theme.
 
 Do not commit real `.env` files or private API keys. A capped public browser key
 may live in theme config only when it is intentionally safe to expose.
