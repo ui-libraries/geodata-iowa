@@ -141,7 +141,7 @@ branding:
   colors:
     on_accent: '#000000' # text on solid accent buttons (default white)
     badge_background: '#000000' # year · resource-class badges on result cards
-    badge_text: '#FFCD00'
+    badge_text: '#E6E6E6'
     resource_icon: '#FFCD00' # local resource-class fallback icons
 map:
   colors:

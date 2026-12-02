@@ -145,7 +145,7 @@ Themes may set `branding.color_scheme: dark`. The dark scheme follows GeoBlackli
 
 GeoData @ Iowa uses the University of Iowa brand on the dark scheme: black header (#000000), page #111111, surfaces #1A1A1A / #262626, borders #3D3D3D, text #F2F2F2, muted Cool Gray 4 (#BBBCBC), and Iowa Gold (#FFCD00) as both `primary` (with black `on_primary`) and `active`. The official Block IOWA wordmark appears in gold on black only, never on gold or light backgrounds, and is never recolored or distorted. Do not set gold text on white or white text on gold. Typography is Roboto, with Roboto Condensed for compact uppercase UI labels.
 
-Inner pages carry the same identity through `branding.accent_palette`: Iowa gold replaces the shared blue accent for links, filter chips, view toggles, utility buttons (black text on gold), pagination and the year histogram. Result badges are gold on black. Maps use a dark-to-bright gold density ramp, gold footprints and pins with black numerals, and Iowa Orange (#FF8200) only for the hovered or selected result. Keep gold for things people can act on or select; body text stays near-white.
+Inner pages carry the same identity through `branding.accent_palette`: Iowa gold replaces the shared blue accent for links, filter chips, view toggles, utility buttons (black text on gold), pagination and the year histogram. Result badges are light gray on black, so gold stays reserved for titles, links and actions. Maps use a dark-to-bright gold density ramp, gold footprints and pins with black numerals, and Iowa Orange (#FF8200) only for the hovered or selected result. Keep gold for things people can act on or select; body text stays near-white.
 
 ### Embedded viewers
 

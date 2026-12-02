@@ -87,8 +87,9 @@ branding:
     primary: '#FFCD00'
     on_primary: '#000000'
     on_accent: '#000000'
+    # Neutral badges so gold stays reserved for links and actions.
     badge_background: '#000000'
-    badge_text: '#FFCD00'
+    badge_text: '#E6E6E6'
     resource_icon: '#FFCD00'
     active: '#FFCD00'
     surface: '#1A1A1A'
